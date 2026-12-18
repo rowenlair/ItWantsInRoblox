@@ -10,49 +10,49 @@
         {
           "name": "Atmosphere",
           "className": "Atmosphere",
-          "guid": "50286"
+          "guid": "50206"
         },
         {
           "name": "Bloom",
           "className": "BloomEffect",
-          "guid": "50294"
+          "guid": "50281"
         },
         {
           "name": "DepthOfField",
           "className": "DepthOfFieldEffect",
-          "guid": "50301"
+          "guid": "50296"
         },
         {
           "name": "Sky",
           "className": "Sky",
-          "guid": "50307"
+          "guid": "50363"
         },
         {
           "name": "SunRays",
           "className": "SunRaysEffect",
-          "guid": "50312"
+          "guid": "50368"
         }
       ]
     },
     {
       "name": "ReplicatedFirst",
       "className": "ReplicatedFirst",
-      "guid": "50115"
+      "guid": "49921"
     },
     {
       "name": "ReplicatedStorage",
       "className": "ReplicatedStorage",
-      "guid": "50213"
+      "guid": "50003"
     },
     {
       "name": "ServerScriptService",
       "className": "ServerScriptService",
-      "guid": "50215",
+      "guid": "50004",
       "children": [
         {
           "name": "Script",
           "className": "Script",
-          "guid": "602907",
+          "guid": "50361",
           "filePaths": [
             "sync/ServerScriptService/Script.server.luau"
           ]
@@ -62,103 +62,103 @@
     {
       "name": "ServerStorage",
       "className": "ServerStorage",
-      "guid": "50216"
+      "guid": "50005"
     },
     {
       "name": "SoundService",
       "className": "SoundService",
-      "guid": "50090"
+      "guid": "49896"
     },
     {
       "name": "StarterGui",
       "className": "StarterGui",
-      "guid": "50130"
+      "guid": "49936"
     },
     {
       "name": "StarterPack",
       "className": "StarterPack",
-      "guid": "50129"
+      "guid": "49935"
     },
     {
       "name": "StarterPlayer",
       "className": "Folder",
-      "guid": "2596736"
+      "guid": "50299"
     },
     {
       "name": "StarterPlayer",
       "className": "StarterPlayer",
-      "guid": "50128",
+      "guid": "49934",
       "children": [
         {
           "name": "StarterCharacterScripts",
           "className": "StarterCharacterScripts",
-          "guid": "50309"
+          "guid": "50365"
         },
         {
           "name": "StarterPlayerScripts",
           "className": "Folder",
-          "guid": "2596737"
+          "guid": "50298"
         },
         {
           "name": "StarterPlayerScripts",
           "className": "StarterPlayerScripts",
-          "guid": "50310"
+          "guid": "50366"
         }
       ]
     },
     {
       "name": "Workspace",
       "className": "Workspace",
-      "guid": "49211",
+      "guid": "49017",
       "children": [
         {
           "name": "Baseplate",
           "className": "Part",
-          "guid": "50305",
+          "guid": "50349",
           "children": [
             {
               "name": "Texture",
               "className": "Texture",
-              "guid": "50316"
+              "guid": "50372"
             }
           ]
         },
         {
           "name": "Blue Key",
           "className": "MeshPart",
-          "guid": "2594516",
+          "guid": "50322",
           "children": [
             {
               "name": "PickupPrompt",
               "className": "ProximityPrompt",
-              "guid": "2596714"
+              "guid": "50357"
             },
             {
               "name": "Weld",
               "className": "Weld",
-              "guid": "2594517"
+              "guid": "50451"
             }
           ]
         },
         {
           "name": "Camera",
           "className": "Camera",
-          "guid": "50296"
+          "guid": "50290"
         },
         {
           "name": "Monster",
           "className": "Model",
-          "guid": "604399",
+          "guid": "50323",
           "children": [
             {
               "name": "Body Colors",
               "className": "BodyColors",
-              "guid": "604846"
+              "guid": "50282"
             },
             {
               "name": "ChaseAI",
               "className": "Script",
-              "guid": "604978",
+              "guid": "50359",
               "filePaths": [
                 "sync/Workspace/Monster/ChaseAI.server.luau"
               ]
@@ -166,266 +166,266 @@
             {
               "name": "Head",
               "className": "MeshPart",
-              "guid": "604398",
+              "guid": "50319",
               "children": [
                 {
                   "name": "Eye",
                   "className": "Part",
-                  "guid": "604847",
+                  "guid": "50351",
                   "children": [
                     {
                       "name": "WeldConstraint",
                       "className": "WeldConstraint",
-                      "guid": "604848"
+                      "guid": "50452"
                     }
                   ]
                 },
                 {
                   "name": "Eye",
                   "className": "Part",
-                  "guid": "604849",
+                  "guid": "50352",
                   "children": [
                     {
                       "name": "WeldConstraint",
                       "className": "WeldConstraint",
-                      "guid": "604850"
+                      "guid": "50453"
                     }
                   ]
                 },
                 {
                   "name": "FaceCenterAttachment",
                   "className": "Attachment",
-                  "guid": "604377",
+                  "guid": "50255",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604474"
+                      "guid": "50440"
                     }
                   ]
                 },
                 {
                   "name": "FaceControls",
                   "className": "FaceControls",
-                  "guid": "604382"
+                  "guid": "50297"
                 },
                 {
                   "name": "FaceFrontAttachment",
                   "className": "Attachment",
-                  "guid": "604378",
+                  "guid": "50256",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604475"
+                      "guid": "50441"
                     }
                   ]
                 },
                 {
                   "name": "HairAttachment",
                   "className": "Attachment",
-                  "guid": "604379",
+                  "guid": "50257",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604476"
+                      "guid": "50442"
                     }
                   ]
                 },
                 {
                   "name": "HatAttachment",
                   "className": "Attachment",
-                  "guid": "604380",
+                  "guid": "50258",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604477"
+                      "guid": "50443"
                     }
                   ]
                 },
                 {
                   "name": "Head",
                   "className": "WrapTarget",
-                  "guid": "604494"
+                  "guid": "50469"
                 },
                 {
                   "name": "HumanoidRootPartNoCollision",
                   "className": "NoCollisionConstraint",
-                  "guid": "604497"
+                  "guid": "50340"
                 },
                 {
                   "name": "LeftUpperArmNoCollision",
                   "className": "NoCollisionConstraint",
-                  "guid": "604513"
+                  "guid": "50341"
                 },
                 {
                   "name": "Neck",
                   "className": "AnimationConstraint",
-                  "guid": "604518"
+                  "guid": "50203"
                 },
                 {
                   "name": "NeckBallSocket",
                   "className": "BallSocketConstraint",
-                  "guid": "604519"
+                  "guid": "50280"
                 },
                 {
                   "name": "NeckRigAttachment",
                   "className": "Attachment",
-                  "guid": "604381",
+                  "guid": "50259",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604478"
+                      "guid": "50444"
                     }
                   ]
                 },
                 {
                   "name": "OriginalSize",
                   "className": "Vector3Value",
-                  "guid": "604479"
+                  "guid": "50445"
                 },
                 {
                   "name": "PointLight",
                   "className": "PointLight",
-                  "guid": "604851"
+                  "guid": "50354"
                 },
                 {
                   "name": "RightUpperArmNoCollision",
                   "className": "NoCollisionConstraint",
-                  "guid": "604514"
+                  "guid": "50342"
                 }
               ]
             },
             {
               "name": "Hitbox",
               "className": "Part",
-              "guid": "2596720",
+              "guid": "50353",
               "children": [
+                {
+                  "name": "OriginalSize",
+                  "className": "Vector3Value",
+                  "guid": "50473"
+                },
                 {
                   "name": "WeldConstraint",
                   "className": "WeldConstraint",
-                  "guid": "2596721"
+                  "guid": "50454"
                 }
               ]
             },
             {
               "name": "Humanoid",
               "className": "Humanoid",
-              "guid": "604383",
+              "guid": "50300",
               "children": [
                 {
                   "name": "Animator",
                   "className": "Animator",
-                  "guid": "604610"
+                  "guid": "50205"
                 },
                 {
                   "name": "BodyDepthScale",
                   "className": "NumberValue",
-                  "guid": "604839"
+                  "guid": "50347"
                 },
                 {
                   "name": "BodyHeightScale",
                   "className": "NumberValue",
-                  "guid": "604838"
+                  "guid": "50346"
                 },
                 {
                   "name": "BodyProportionScale",
                   "className": "NumberValue",
-                  "guid": "604836"
+                  "guid": "50344"
                 },
                 {
                   "name": "BodyTypeScale",
                   "className": "NumberValue",
-                  "guid": "604835"
+                  "guid": "50343"
                 },
                 {
                   "name": "BodyWidthScale",
                   "className": "NumberValue",
-                  "guid": "604837"
+                  "guid": "50345"
                 },
                 {
                   "name": "HeadScale",
                   "className": "NumberValue",
-                  "guid": "604840"
+                  "guid": "50348"
                 },
                 {
                   "name": "HumanoidDescription",
                   "className": "HumanoidDescription",
-                  "guid": "604828",
+                  "guid": "50301",
                   "children": [
                     {
                       "name": "BodyPartDescription",
                       "className": "BodyPartDescription",
-                      "guid": "604829"
+                      "guid": "50283"
                     },
                     {
                       "name": "BodyPartDescription",
                       "className": "BodyPartDescription",
-                      "guid": "604830"
+                      "guid": "50284"
                     },
                     {
                       "name": "BodyPartDescription",
                       "className": "BodyPartDescription",
-                      "guid": "604831"
+                      "guid": "50285"
                     },
                     {
                       "name": "BodyPartDescription",
                       "className": "BodyPartDescription",
-                      "guid": "604832"
+                      "guid": "50286"
                     },
                     {
                       "name": "BodyPartDescription",
                       "className": "BodyPartDescription",
-                      "guid": "604833"
+                      "guid": "50287"
                     },
                     {
                       "name": "BodyPartDescription",
                       "className": "BodyPartDescription",
-                      "guid": "604834"
+                      "guid": "50288"
                     }
                   ]
-                },
-                {
-                  "name": "Status",
-                  "className": "Status",
-                  "guid": "604495"
                 }
               ]
             },
             {
               "name": "HumanoidRootPart",
               "className": "Part",
-              "guid": "604415",
+              "guid": "50350",
               "children": [
                 {
                   "name": "OriginalSize",
                   "className": "Vector3Value",
-                  "guid": "604417"
+                  "guid": "50378"
                 },
                 {
                   "name": "RootAttachment",
                   "className": "Attachment",
-                  "guid": "604334",
+                  "guid": "50208",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604841"
+                      "guid": "50379"
                     }
                   ]
                 },
                 {
                   "name": "RootRigAttachment",
                   "className": "Attachment",
-                  "guid": "604333",
+                  "guid": "50207",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604416"
+                      "guid": "50377"
                     }
                   ]
                 }
@@ -434,469 +434,469 @@
             {
               "name": "LeftFoot",
               "className": "MeshPart",
-              "guid": "604390",
+              "guid": "50311",
               "children": [
                 {
                   "name": "LeftAnkle",
                   "className": "AnimationConstraint",
-                  "guid": "604540"
+                  "guid": "50195"
                 },
                 {
                   "name": "LeftAnkleBallSocket",
                   "className": "BallSocketConstraint",
-                  "guid": "604541"
+                  "guid": "50273"
                 },
                 {
                   "name": "LeftAnkleRigAttachment",
                   "className": "Attachment",
-                  "guid": "604349",
+                  "guid": "50225",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604438"
+                      "guid": "50402"
                     }
                   ]
                 },
                 {
                   "name": "LeftFoot",
                   "className": "WrapTarget",
-                  "guid": "604486"
+                  "guid": "50461"
                 },
                 {
                   "name": "LeftFootAttachment",
                   "className": "Attachment",
-                  "guid": "604350",
+                  "guid": "50226",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604439"
+                      "guid": "50403"
                     }
                   ]
                 },
                 {
                   "name": "OriginalSize",
                   "className": "Vector3Value",
-                  "guid": "604440"
+                  "guid": "50404"
                 }
               ]
             },
             {
               "name": "LeftHand",
               "className": "MeshPart",
-              "guid": "604384",
+              "guid": "50305",
               "children": [
                 {
                   "name": "LeftGripAttachment",
                   "className": "Attachment",
-                  "guid": "604336",
+                  "guid": "50210",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604419"
+                      "guid": "50381"
                     }
                   ]
                 },
                 {
                   "name": "LeftHand",
                   "className": "WrapTarget",
-                  "guid": "604480"
+                  "guid": "50455"
                 },
                 {
                   "name": "LeftWrist",
                   "className": "AnimationConstraint",
-                  "guid": "604526"
+                  "guid": "50189"
                 },
                 {
                   "name": "LeftWristBallSocket",
                   "className": "BallSocketConstraint",
-                  "guid": "604527"
+                  "guid": "50267"
                 },
                 {
                   "name": "LeftWristRigAttachment",
                   "className": "Attachment",
-                  "guid": "604335",
+                  "guid": "50209",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604418"
+                      "guid": "50380"
                     }
                   ]
                 },
                 {
                   "name": "OriginalSize",
                   "className": "Vector3Value",
-                  "guid": "604420"
+                  "guid": "50382"
                 }
               ]
             },
             {
               "name": "LeftLowerArm",
               "className": "MeshPart",
-              "guid": "604386",
+              "guid": "50307",
               "children": [
                 {
                   "name": "LeftElbow",
                   "className": "AnimationConstraint",
-                  "guid": "604524"
+                  "guid": "50191"
                 },
                 {
                   "name": "LeftElbowBallSocket",
                   "className": "BallSocketConstraint",
-                  "guid": "604525"
+                  "guid": "50269"
                 },
                 {
                   "name": "LeftElbowRigAttachment",
                   "className": "Attachment",
-                  "guid": "604339",
+                  "guid": "50213",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604424"
+                      "guid": "50386"
                     }
                   ]
                 },
                 {
                   "name": "LeftLowerArm",
                   "className": "WrapTarget",
-                  "guid": "604482"
+                  "guid": "50457"
                 },
                 {
                   "name": "LeftWristRigAttachment",
                   "className": "Attachment",
-                  "guid": "604340",
+                  "guid": "50214",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604425"
+                      "guid": "50387"
                     }
                   ]
                 },
                 {
                   "name": "OriginalSize",
                   "className": "Vector3Value",
-                  "guid": "604426"
+                  "guid": "50388"
                 }
               ]
             },
             {
               "name": "LeftLowerLeg",
               "className": "MeshPart",
-              "guid": "604391",
+              "guid": "50312",
               "children": [
                 {
                   "name": "LeftAnkleRigAttachment",
                   "className": "Attachment",
-                  "guid": "604352",
+                  "guid": "50228",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604442"
+                      "guid": "50406"
                     }
                   ]
                 },
                 {
                   "name": "LeftKnee",
                   "className": "AnimationConstraint",
-                  "guid": "604538"
+                  "guid": "50196"
                 },
                 {
                   "name": "LeftKneeBallSocket",
                   "className": "BallSocketConstraint",
-                  "guid": "604539"
+                  "guid": "50274"
                 },
                 {
                   "name": "LeftKneeRigAttachment",
                   "className": "Attachment",
-                  "guid": "604351",
+                  "guid": "50227",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604441"
+                      "guid": "50405"
                     }
                   ]
                 },
                 {
                   "name": "LeftLowerLeg",
                   "className": "WrapTarget",
-                  "guid": "604487"
+                  "guid": "50462"
                 },
                 {
                   "name": "OriginalSize",
                   "className": "Vector3Value",
-                  "guid": "604443"
+                  "guid": "50407"
                 }
               ]
             },
             {
               "name": "LeftUpperArm",
               "className": "MeshPart",
-              "guid": "604388",
+              "guid": "50309",
               "children": [
                 {
                   "name": "LeftElbowRigAttachment",
                   "className": "Attachment",
-                  "guid": "604344",
+                  "guid": "50219",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604431"
+                      "guid": "50394"
                     }
                   ]
                 },
                 {
                   "name": "LeftHandNoCollision",
                   "className": "NoCollisionConstraint",
-                  "guid": "604499"
+                  "guid": "50324"
                 },
                 {
                   "name": "LeftShoulder",
                   "className": "AnimationConstraint",
-                  "guid": "604520"
+                  "guid": "50193"
                 },
                 {
                   "name": "LeftShoulderAttachment",
                   "className": "Attachment",
-                  "guid": "604345",
+                  "guid": "50220",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604432"
+                      "guid": "50395"
                     }
                   ]
                 },
                 {
                   "name": "LeftShoulderBallSocket",
                   "className": "BallSocketConstraint",
-                  "guid": "604521"
+                  "guid": "50271"
                 },
                 {
                   "name": "LeftShoulderRigAttachment",
                   "className": "Attachment",
-                  "guid": "604343",
+                  "guid": "50217",
                   "children": [
                     {
                       "name": "JointRotation",
                       "className": "Attachment",
-                      "guid": "604523",
+                      "guid": "50218",
                       "children": [
                         {
                           "name": "OriginalPosition",
                           "className": "Vector3Value",
-                          "guid": "604842"
+                          "guid": "50393"
                         }
                       ]
                     },
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604430"
+                      "guid": "50392"
                     }
                   ]
                 },
                 {
                   "name": "LeftUpperArm",
                   "className": "WrapTarget",
-                  "guid": "604484"
+                  "guid": "50459"
                 },
                 {
                   "name": "OriginalSize",
                   "className": "Vector3Value",
-                  "guid": "604433"
+                  "guid": "50396"
                 }
               ]
             },
             {
               "name": "LeftUpperLeg",
               "className": "MeshPart",
-              "guid": "604393",
+              "guid": "50314",
               "children": [
                 {
                   "name": "LeftFootNoCollision",
                   "className": "NoCollisionConstraint",
-                  "guid": "604506"
+                  "guid": "50334"
                 },
                 {
                   "name": "LeftHip",
                   "className": "AnimationConstraint",
-                  "guid": "604536"
+                  "guid": "50198"
                 },
                 {
                   "name": "LeftHipBallSocket",
                   "className": "BallSocketConstraint",
-                  "guid": "604537"
+                  "guid": "50276"
                 },
                 {
                   "name": "LeftHipRigAttachment",
                   "className": "Attachment",
-                  "guid": "604362",
+                  "guid": "50240",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604454"
+                      "guid": "50420"
                     }
                   ]
                 },
                 {
                   "name": "LeftKneeRigAttachment",
                   "className": "Attachment",
-                  "guid": "604363",
+                  "guid": "50241",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604455"
+                      "guid": "50421"
                     }
                   ]
                 },
                 {
                   "name": "LeftUpperLeg",
                   "className": "WrapTarget",
-                  "guid": "604489"
+                  "guid": "50464"
                 },
                 {
                   "name": "OriginalSize",
                   "className": "Vector3Value",
-                  "guid": "604456"
+                  "guid": "50422"
                 },
                 {
                   "name": "RightUpperLegNoCollision",
                   "className": "NoCollisionConstraint",
-                  "guid": "604502"
+                  "guid": "50333"
                 }
               ]
             },
             {
               "name": "LowerTorso",
               "className": "MeshPart",
-              "guid": "604396",
+              "guid": "50317",
               "children": [
                 {
                   "name": "LeftHipRigAttachment",
                   "className": "Attachment",
-                  "guid": "604370",
+                  "guid": "50248",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604465"
+                      "guid": "50431"
                     }
                   ]
                 },
                 {
                   "name": "LeftLowerLegNoCollision",
                   "className": "NoCollisionConstraint",
-                  "guid": "604509"
+                  "guid": "50337"
                 },
                 {
                   "name": "LeftUpperArmNoCollision",
                   "className": "NoCollisionConstraint",
-                  "guid": "604498"
+                  "guid": "50335"
                 },
                 {
                   "name": "LowerTorso",
                   "className": "WrapTarget",
-                  "guid": "604492"
+                  "guid": "50467"
                 },
                 {
                   "name": "OriginalSize",
                   "className": "Vector3Value",
-                  "guid": "604470"
+                  "guid": "50436"
                 },
                 {
                   "name": "RightHipRigAttachment",
                   "className": "Attachment",
-                  "guid": "604371",
+                  "guid": "50249",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604466"
+                      "guid": "50432"
                     }
                   ]
                 },
                 {
                   "name": "RightLowerLegNoCollision",
                   "className": "NoCollisionConstraint",
-                  "guid": "604510"
+                  "guid": "50338"
                 },
                 {
                   "name": "RightUpperArmNoCollision",
                   "className": "NoCollisionConstraint",
-                  "guid": "604500"
+                  "guid": "50336"
                 },
                 {
                   "name": "Root",
                   "className": "AnimationConstraint",
-                  "guid": "604515"
+                  "guid": "50201"
                 },
                 {
                   "name": "RootRigAttachment",
                   "className": "Attachment",
-                  "guid": "604368",
+                  "guid": "50246",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604463"
+                      "guid": "50429"
                     }
                   ]
                 },
                 {
                   "name": "WaistBackAttachment",
                   "className": "Attachment",
-                  "guid": "604372",
+                  "guid": "50250",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604467"
+                      "guid": "50433"
                     }
                   ]
                 },
                 {
                   "name": "WaistCenterAttachment",
                   "className": "Attachment",
-                  "guid": "604373",
+                  "guid": "50251",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604468"
+                      "guid": "50434"
                     }
                   ]
                 },
                 {
                   "name": "WaistFrontAttachment",
                   "className": "Attachment",
-                  "guid": "604374",
+                  "guid": "50252",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604469"
+                      "guid": "50435"
                     }
                   ]
                 },
                 {
                   "name": "WaistRigAttachment",
                   "className": "Attachment",
-                  "guid": "604369",
+                  "guid": "50247",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604464"
+                      "guid": "50430"
                     }
                   ]
                 }
@@ -905,7 +905,7 @@
             {
               "name": "MonsterAnimate",
               "className": "Script",
-              "guid": "604981",
+              "guid": "50360",
               "filePaths": [
                 "sync/Workspace/Monster/MonsterAnimate.server.luau"
               ]
@@ -913,49 +913,49 @@
             {
               "name": "RightFoot",
               "className": "MeshPart",
-              "guid": "604394",
+              "guid": "50315",
               "children": [
                 {
                   "name": "OriginalSize",
                   "className": "Vector3Value",
-                  "guid": "604459"
+                  "guid": "50425"
                 },
                 {
                   "name": "RightAnkle",
                   "className": "AnimationConstraint",
-                  "guid": "604546"
+                  "guid": "50199"
                 },
                 {
                   "name": "RightAnkleBallSocket",
                   "className": "BallSocketConstraint",
-                  "guid": "604547"
+                  "guid": "50277"
                 },
                 {
                   "name": "RightAnkleRigAttachment",
                   "className": "Attachment",
-                  "guid": "604364",
+                  "guid": "50242",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604457"
+                      "guid": "50423"
                     }
                   ]
                 },
                 {
                   "name": "RightFoot",
                   "className": "WrapTarget",
-                  "guid": "604490"
+                  "guid": "50465"
                 },
                 {
                   "name": "RightFootAttachment",
                   "className": "Attachment",
-                  "guid": "604365",
+                  "guid": "50243",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604458"
+                      "guid": "50424"
                     }
                   ]
                 }
@@ -964,49 +964,49 @@
             {
               "name": "RightHand",
               "className": "MeshPart",
-              "guid": "604385",
+              "guid": "50306",
               "children": [
                 {
                   "name": "OriginalSize",
                   "className": "Vector3Value",
-                  "guid": "604423"
+                  "guid": "50385"
                 },
                 {
                   "name": "RightGripAttachment",
                   "className": "Attachment",
-                  "guid": "604338",
+                  "guid": "50212",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604422"
+                      "guid": "50384"
                     }
                   ]
                 },
                 {
                   "name": "RightHand",
                   "className": "WrapTarget",
-                  "guid": "604481"
+                  "guid": "50456"
                 },
                 {
                   "name": "RightWrist",
                   "className": "AnimationConstraint",
-                  "guid": "604534"
+                  "guid": "50190"
                 },
                 {
                   "name": "RightWristBallSocket",
                   "className": "BallSocketConstraint",
-                  "guid": "604535"
+                  "guid": "50268"
                 },
                 {
                   "name": "RightWristRigAttachment",
                   "className": "Attachment",
-                  "guid": "604337",
+                  "guid": "50211",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604421"
+                      "guid": "50383"
                     }
                   ]
                 }
@@ -1015,49 +1015,49 @@
             {
               "name": "RightLowerArm",
               "className": "MeshPart",
-              "guid": "604387",
+              "guid": "50308",
               "children": [
                 {
                   "name": "OriginalSize",
                   "className": "Vector3Value",
-                  "guid": "604429"
+                  "guid": "50391"
                 },
                 {
                   "name": "RightElbow",
                   "className": "AnimationConstraint",
-                  "guid": "604532"
+                  "guid": "50192"
                 },
                 {
                   "name": "RightElbowBallSocket",
                   "className": "BallSocketConstraint",
-                  "guid": "604533"
+                  "guid": "50270"
                 },
                 {
                   "name": "RightElbowRigAttachment",
                   "className": "Attachment",
-                  "guid": "604341",
+                  "guid": "50215",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604427"
+                      "guid": "50389"
                     }
                   ]
                 },
                 {
                   "name": "RightLowerArm",
                   "className": "WrapTarget",
-                  "guid": "604483"
+                  "guid": "50458"
                 },
                 {
                   "name": "RightWristRigAttachment",
                   "className": "Attachment",
-                  "guid": "604342",
+                  "guid": "50216",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604428"
+                      "guid": "50390"
                     }
                   ]
                 }
@@ -1066,379 +1066,379 @@
             {
               "name": "RightLowerLeg",
               "className": "MeshPart",
-              "guid": "604395",
+              "guid": "50316",
               "children": [
                 {
                   "name": "OriginalSize",
                   "className": "Vector3Value",
-                  "guid": "604462"
+                  "guid": "50428"
                 },
                 {
                   "name": "RightAnkleRigAttachment",
                   "className": "Attachment",
-                  "guid": "604367",
+                  "guid": "50245",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604461"
+                      "guid": "50427"
                     }
                   ]
                 },
                 {
                   "name": "RightKnee",
                   "className": "AnimationConstraint",
-                  "guid": "604544"
+                  "guid": "50200"
                 },
                 {
                   "name": "RightKneeBallSocket",
                   "className": "BallSocketConstraint",
-                  "guid": "604545"
+                  "guid": "50278"
                 },
                 {
                   "name": "RightKneeRigAttachment",
                   "className": "Attachment",
-                  "guid": "604366",
+                  "guid": "50244",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604460"
+                      "guid": "50426"
                     }
                   ]
                 },
                 {
                   "name": "RightLowerLeg",
                   "className": "WrapTarget",
-                  "guid": "604491"
+                  "guid": "50466"
                 }
               ]
             },
             {
               "name": "RightUpperArm",
               "className": "MeshPart",
-              "guid": "604389",
+              "guid": "50310",
               "children": [
                 {
                   "name": "OriginalSize",
                   "className": "Vector3Value",
-                  "guid": "604437"
+                  "guid": "50401"
                 },
                 {
                   "name": "RightElbowRigAttachment",
                   "className": "Attachment",
-                  "guid": "604347",
+                  "guid": "50223",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604435"
+                      "guid": "50399"
                     }
                   ]
                 },
                 {
                   "name": "RightHandNoCollision",
                   "className": "NoCollisionConstraint",
-                  "guid": "604501"
+                  "guid": "50325"
                 },
                 {
                   "name": "RightShoulder",
                   "className": "AnimationConstraint",
-                  "guid": "604528"
+                  "guid": "50194"
                 },
                 {
                   "name": "RightShoulderAttachment",
                   "className": "Attachment",
-                  "guid": "604348",
+                  "guid": "50224",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604436"
+                      "guid": "50400"
                     }
                   ]
                 },
                 {
                   "name": "RightShoulderBallSocket",
                   "className": "BallSocketConstraint",
-                  "guid": "604529"
+                  "guid": "50272"
                 },
                 {
                   "name": "RightShoulderRigAttachment",
                   "className": "Attachment",
-                  "guid": "604346",
+                  "guid": "50221",
                   "children": [
                     {
                       "name": "JointRotation",
                       "className": "Attachment",
-                      "guid": "604531",
+                      "guid": "50222",
                       "children": [
                         {
                           "name": "OriginalPosition",
                           "className": "Vector3Value",
-                          "guid": "604843"
+                          "guid": "50398"
                         }
                       ]
                     },
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604434"
+                      "guid": "50397"
                     }
                   ]
                 },
                 {
                   "name": "RightUpperArm",
                   "className": "WrapTarget",
-                  "guid": "604485"
+                  "guid": "50460"
                 }
               ]
             },
             {
               "name": "RightUpperLeg",
               "className": "MeshPart",
-              "guid": "604397",
+              "guid": "50318",
               "children": [
                 {
                   "name": "OriginalSize",
                   "className": "Vector3Value",
-                  "guid": "604473"
+                  "guid": "50439"
                 },
                 {
                   "name": "RightFootNoCollision",
                   "className": "NoCollisionConstraint",
-                  "guid": "604504"
+                  "guid": "50339"
                 },
                 {
                   "name": "RightHip",
                   "className": "AnimationConstraint",
-                  "guid": "604542"
+                  "guid": "50202"
                 },
                 {
                   "name": "RightHipBallSocket",
                   "className": "BallSocketConstraint",
-                  "guid": "604543"
+                  "guid": "50279"
                 },
                 {
                   "name": "RightHipRigAttachment",
                   "className": "Attachment",
-                  "guid": "604375",
+                  "guid": "50253",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604471"
+                      "guid": "50437"
                     }
                   ]
                 },
                 {
                   "name": "RightKneeRigAttachment",
                   "className": "Attachment",
-                  "guid": "604376",
+                  "guid": "50254",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604472"
+                      "guid": "50438"
                     }
                   ]
                 },
                 {
                   "name": "RightUpperLeg",
                   "className": "WrapTarget",
-                  "guid": "604493"
+                  "guid": "50468"
                 }
               ]
             },
             {
               "name": "UpperTorso",
               "className": "MeshPart",
-              "guid": "604392",
+              "guid": "50313",
               "children": [
                 {
                   "name": "BodyBackAttachment",
                   "className": "Attachment",
-                  "guid": "604358",
+                  "guid": "50236",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604449"
+                      "guid": "50415"
                     }
                   ]
                 },
                 {
                   "name": "BodyFrontAttachment",
                   "className": "Attachment",
-                  "guid": "604357",
+                  "guid": "50235",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604448"
+                      "guid": "50414"
                     }
                   ]
                 },
                 {
                   "name": "HumanoidRootPartNoCollision",
                   "className": "NoCollisionConstraint",
-                  "guid": "604496"
+                  "guid": "50326"
                 },
                 {
                   "name": "LeftCollarAttachment",
                   "className": "Attachment",
-                  "guid": "604359",
+                  "guid": "50237",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604450"
+                      "guid": "50416"
                     }
                   ]
                 },
                 {
                   "name": "LeftLowerArmNoCollision",
                   "className": "NoCollisionConstraint",
-                  "guid": "604511"
+                  "guid": "50331"
                 },
                 {
                   "name": "LeftLowerLegNoCollision",
                   "className": "NoCollisionConstraint",
-                  "guid": "604507"
+                  "guid": "50329"
                 },
                 {
                   "name": "LeftShoulderRigAttachment",
                   "className": "Attachment",
-                  "guid": "604355",
+                  "guid": "50231",
                   "children": [
                     {
                       "name": "JointRotation",
                       "className": "Attachment",
-                      "guid": "604522",
+                      "guid": "50232",
                       "children": [
                         {
                           "name": "OriginalPosition",
                           "className": "Vector3Value",
-                          "guid": "604844"
+                          "guid": "50411"
                         }
                       ]
                     },
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604446"
+                      "guid": "50410"
                     }
                   ]
                 },
                 {
                   "name": "LeftUpperLegNoCollision",
                   "className": "NoCollisionConstraint",
-                  "guid": "604505"
+                  "guid": "50328"
                 },
                 {
                   "name": "NeckAttachment",
                   "className": "Attachment",
-                  "guid": "604360",
+                  "guid": "50238",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604451"
+                      "guid": "50417"
                     }
                   ]
                 },
                 {
                   "name": "NeckRigAttachment",
                   "className": "Attachment",
-                  "guid": "604354",
+                  "guid": "50230",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604445"
+                      "guid": "50409"
                     }
                   ]
                 },
                 {
                   "name": "OriginalSize",
                   "className": "Vector3Value",
-                  "guid": "604453"
+                  "guid": "50419"
                 },
                 {
                   "name": "RightCollarAttachment",
                   "className": "Attachment",
-                  "guid": "604361",
+                  "guid": "50239",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604452"
+                      "guid": "50418"
                     }
                   ]
                 },
                 {
                   "name": "RightLowerArmNoCollision",
                   "className": "NoCollisionConstraint",
-                  "guid": "604512"
+                  "guid": "50332"
                 },
                 {
                   "name": "RightLowerLegNoCollision",
                   "className": "NoCollisionConstraint",
-                  "guid": "604508"
+                  "guid": "50330"
                 },
                 {
                   "name": "RightShoulderRigAttachment",
                   "className": "Attachment",
-                  "guid": "604356",
+                  "guid": "50233",
                   "children": [
                     {
                       "name": "JointRotation",
                       "className": "Attachment",
-                      "guid": "604530",
+                      "guid": "50234",
                       "children": [
                         {
                           "name": "OriginalPosition",
                           "className": "Vector3Value",
-                          "guid": "604845"
+                          "guid": "50413"
                         }
                       ]
                     },
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604447"
+                      "guid": "50412"
                     }
                   ]
                 },
                 {
                   "name": "RightUpperLegNoCollision",
                   "className": "NoCollisionConstraint",
-                  "guid": "604503"
+                  "guid": "50327"
                 },
                 {
                   "name": "UpperTorso",
                   "className": "WrapTarget",
-                  "guid": "604488"
+                  "guid": "50463"
                 },
                 {
                   "name": "Waist",
                   "className": "AnimationConstraint",
-                  "guid": "604516"
+                  "guid": "50197"
                 },
                 {
                   "name": "WaistBallSocket",
                   "className": "BallSocketConstraint",
-                  "guid": "604517"
+                  "guid": "50275"
                 },
                 {
                   "name": "WaistRigAttachment",
                   "className": "Attachment",
-                  "guid": "604353",
+                  "guid": "50229",
                   "children": [
                     {
                       "name": "OriginalPosition",
                       "className": "Vector3Value",
-                      "guid": "604444"
+                      "guid": "50408"
                     }
                   ]
                 }
@@ -1449,51 +1449,51 @@
         {
           "name": "Red Key",
           "className": "MeshPart",
-          "guid": "2593408",
+          "guid": "50321",
           "children": [
             {
               "name": "PickupPrompt",
               "className": "ProximityPrompt",
-              "guid": "2596715"
+              "guid": "50356"
             },
             {
               "name": "Weld",
               "className": "Weld",
-              "guid": "2593409"
+              "guid": "50450"
             }
           ]
         },
         {
           "name": "SpawnLocation",
           "className": "SpawnLocation",
-          "guid": "50308",
+          "guid": "50364",
           "children": [
             {
               "name": "Decal",
               "className": "Decal",
-              "guid": "50300"
+              "guid": "50295"
             }
           ]
         },
         {
           "name": "Terrain",
           "className": "Terrain",
-          "guid": "50314"
+          "guid": "50370"
         },
         {
           "name": "Yellow Key",
           "className": "MeshPart",
-          "guid": "2592797",
+          "guid": "50320",
           "children": [
             {
               "name": "PickupPrompt",
               "className": "ProximityPrompt",
-              "guid": "2596712"
+              "guid": "50355"
             },
             {
               "name": "Weld",
               "className": "Weld",
-              "guid": "2592798"
+              "guid": "50449"
             }
           ]
         }
