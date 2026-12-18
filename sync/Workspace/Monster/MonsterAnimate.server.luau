@@ -48,3 +48,59 @@ humanoid.FreeFalling:Connect(function(active) if active then play("fall") end en
 humanoid.Died:Connect(function() if current then current:Stop() end end)
 
 play("idle")
+
+------------------------------------------------------------------------
+-- Kneel while stunned by Ultra Bright Mode (FlashlightService sets the attribute)
+------------------------------------------------------------------------
+local KNEEL = {
+	ANIMATION_ID = "rbxassetid://104269150455670", -- generated kneel: drops down, then holds
+	STUN_ATTRIBUTE = "Stunned",
+	FADE_IN = 0.15,
+	STAND_UP_FADE = 0.5, -- blend back to standing when the stun ends
+	HOLD_BEFORE_END = 0.1, -- freeze this many seconds before the clip ends so the kneel holds
+	-- The clip is sized for a normal avatar; this scaled-up monster needs its hips lowered
+	-- further so its knees actually reach the floor. Raise if it floats, lower if it sinks.
+	HIP_DROP = 2.3,
+	KNEEL_DOWN_TIME = 1.5, -- seconds the clip takes to reach the kneel (hips lower over this)
+}
+
+local TweenService = game:GetService("TweenService")
+local standingHipHeight = humanoid.HipHeight
+local hipTween: Tween? = nil
+local function tweenHip(target: number, duration: number)
+	if hipTween then
+		hipTween:Cancel()
+	end
+	hipTween = TweenService:Create(humanoid, TweenInfo.new(duration, Enum.EasingStyle.Sine), { HipHeight = target })
+	;(hipTween :: Tween):Play()
+end
+
+local kneelAnim = Instance.new("Animation")
+kneelAnim.AnimationId = KNEEL.ANIMATION_ID
+local kneelTrack = animator:LoadAnimation(kneelAnim)
+kneelTrack.Priority = Enum.AnimationPriority.Action
+kneelTrack.Looped = false
+
+local kneelToken = 0
+monster:GetAttributeChangedSignal(KNEEL.STUN_ATTRIBUTE):Connect(function()
+	kneelToken += 1
+	local token = kneelToken
+	if monster:GetAttribute(KNEEL.STUN_ATTRIBUTE) then
+		kneelTrack:Play(KNEEL.FADE_IN)
+		kneelTrack:AdjustSpeed(1)
+		tweenHip(standingHipHeight - KNEEL.HIP_DROP, KNEEL.KNEEL_DOWN_TIME)
+		-- Hold the kneeling pose for however long the stun lasts
+		task.spawn(function()
+			while kneelTrack.Length == 0 and kneelToken == token do
+				task.wait()
+			end
+			task.wait(math.max(0, kneelTrack.Length - KNEEL.HOLD_BEFORE_END))
+			if kneelToken == token and kneelTrack.IsPlaying then
+				kneelTrack:AdjustSpeed(0)
+			end
+		end)
+	else
+		kneelTrack:Stop(KNEEL.STAND_UP_FADE)
+		tweenHip(standingHipHeight, KNEEL.STAND_UP_FADE)
+	end
+end)

@@ -1,18 +1,49 @@
 --!strict
--- Monster pathfinding chase AI (server). Tune via attributes on the Monster model.
+-- Monster pathfinding chase AI + contact-only hit detection (server).
+
+local CONFIG = {
+	-- Movement (player walks at 16 and sprints at 24, so ChaseSpeed must sit between them)
+	CHASE_SPEED = 18,
+	WANDER_SPEED = 8,
+	DETECTION_RANGE = 120, -- multiplied by the monster's HeightScale
+	LOS_DIRECT_RANGE = 14, -- with clear line of sight inside this range (x HeightScale), skip pathfinding
+	REPATH_INTERVAL = 0.4, -- seconds between path recomputes while chasing
+	WANDER_MIN_DISTANCE = 10,
+	WANDER_MAX_DISTANCE = 30,
+	STUCK_JUMP_TIME = 1.5, -- seconds on one waypoint before jumping to get unstuck
+
+	-- Hits (only through the Hitbox part touching a player's root/torso)
+	DAMAGE = 25,
+	HIT_COOLDOWN = 1.5, -- per player
+	SPAWN_PROTECTION = 3, -- seconds after a character spawns
+	HIT_CONFIRM_DISTANCE = 4, -- max horizontal distance between the two HumanoidRootParts
+	HIT_POLL_INTERVAL = 0.1, -- backup overlap check, catches contact Touched misses
+	HITBOX_NAME = "Hitbox",
+	HITTABLE_PARTS = { HumanoidRootPart = true, UpperTorso = true, LowerTorso = true, Torso = true },
+
+	-- Players with this attribute (set by ClosetService) are hidden: not chased, not hit
+	HIDING_ATTRIBUTE = "Hiding",
+	-- Set on the monster by FlashlightService's Ultra Bright Mode: kneel, no moving, no hits
+	STUN_ATTRIBUTE = "Stunned",
+
+	-- Never stay knocked over (doors, furniture, physics). The HumanoidRootPart's KeepUpright
+	-- AlignOrientation does most of this; the watchdog below is the backup.
+	UPRIGHT_CHECK_INTERVAL = 0.25,
+	MAX_TILT = 35, -- degrees from vertical before the watchdog stands it back up
+	DOWNED_GRACE = 0.75, -- seconds it may stay tilted/down before being forced upright
+}
+
 local Players = game:GetService("Players")
 local PathfindingService = game:GetService("PathfindingService")
 
 local monster = script.Parent :: Model
 local humanoid = monster:WaitForChild("Humanoid") :: Humanoid
 local root = monster:WaitForChild("HumanoidRootPart") :: BasePart
+local hitbox = monster:WaitForChild(CONFIG.HITBOX_NAME) :: BasePart
 
-local function attr(name: string, default: number): number
-	return (monster:GetAttribute(name) :: number?) or default
+local function isStunned(): boolean
+	return monster:GetAttribute(CONFIG.STUN_ATTRIBUTE) == true
 end
-
-local REPATH_INTERVAL = 0.4 -- seconds between path recomputes while chasing
-local LOS_DIRECT_RANGE = 14 -- with clear line of sight inside this range, skip pathfinding
 
 -- Server owns the NPC's physics so movement is smooth and not client-controlled
 for _, p in monster:GetDescendants() do
@@ -20,6 +51,46 @@ for _, p in monster:GetDescendants() do
 		p:SetNetworkOwner(nil)
 	end
 end
+
+-- The monster can't trip, ragdoll or fall over
+for _, state in { Enum.HumanoidStateType.FallingDown, Enum.HumanoidStateType.Ragdoll, Enum.HumanoidStateType.Physics } do
+	humanoid:SetStateEnabled(state, false)
+end
+
+local DOWNED_STATES = {
+	[Enum.HumanoidStateType.FallingDown] = true,
+	[Enum.HumanoidStateType.Ragdoll] = true,
+	[Enum.HumanoidStateType.Physics] = true,
+	[Enum.HumanoidStateType.PlatformStanding] = true,
+}
+
+-- Watchdog: if it still ends up tipped over or downed, stand it back up where it is
+task.spawn(function()
+	local downedSince: number? = nil
+	while humanoid.Health > 0 do
+		task.wait(CONFIG.UPRIGHT_CHECK_INTERVAL)
+		local tilt = math.deg(math.acos(math.clamp(root.CFrame.UpVector.Y, -1, 1)))
+		local downed = tilt > CONFIG.MAX_TILT or DOWNED_STATES[humanoid:GetState()] or humanoid.PlatformStand
+		if not downed then
+			downedSince = nil
+		elseif not downedSince then
+			downedSince = os.clock()
+		elseif os.clock() - downedSince >= CONFIG.DOWNED_GRACE then
+			downedSince = nil
+			humanoid.PlatformStand = false
+			humanoid.Sit = false
+			local look = root.CFrame.LookVector * Vector3.new(1, 0, 1)
+			if look.Magnitude < 0.01 then
+				look = Vector3.new(0, 0, -1)
+			end
+			local pos = root.Position + Vector3.new(0, 1, 0)
+			monster:PivotTo(CFrame.lookAt(pos, pos + look.Unit))
+			root.AssemblyLinearVelocity = Vector3.zero
+			root.AssemblyAngularVelocity = Vector3.zero
+			humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+		end
+	end
+end)
 
 -- Factor the humanoid's height scale into sizing and all distance-based ranges
 local humanoidDesc = humanoid:WaitForChild("HumanoidDescription") :: HumanoidDescription
@@ -51,11 +122,96 @@ local rayParams = RaycastParams.new()
 rayParams.FilterType = Enum.RaycastFilterType.Exclude
 
 local homePosition = root.Position
-local lastAttack = 0
+
+------------------------------------------------------------------------
+-- Contact-only hits
+------------------------------------------------------------------------
+local spawnTime: { [Player]: number } = {}
+local lastHit: { [Player]: number } = {}
+
+local function trackPlayer(player: Player)
+	if player.Character then
+		spawnTime[player] = os.clock()
+	end
+	player.CharacterAdded:Connect(function()
+		spawnTime[player] = os.clock()
+	end)
+end
+for _, player in Players:GetPlayers() do
+	trackPlayer(player)
+end
+Players.PlayerAdded:Connect(trackPlayer)
+Players.PlayerRemoving:Connect(function(player)
+	spawnTime[player] = nil
+	lastHit[player] = nil
+end)
+
+local function tryHit(part: BasePart)
+	if humanoid.Health <= 0 or isStunned() or not CONFIG.HITTABLE_PARTS[part.Name] then
+		return
+	end
+	local char = part.Parent
+	if not char or not char:IsA("Model") then
+		return
+	end
+	local player = Players:GetPlayerFromCharacter(char)
+	if not player or player:GetAttribute(CONFIG.HIDING_ATTRIBUTE) then
+		return
+	end
+	local targetHum = char:FindFirstChildOfClass("Humanoid")
+	local targetRoot = char:FindFirstChild("HumanoidRootPart") :: BasePart?
+	if not targetHum or not targetRoot or targetHum.Health <= 0 then
+		return
+	end
+
+	local now = os.clock()
+	if now - (spawnTime[player] or 0) < CONFIG.SPAWN_PROTECTION then
+		return
+	end
+	if now - (lastHit[player] or -math.huge) < CONFIG.HIT_COOLDOWN then
+		return
+	end
+	-- Filter false Touched events: the root parts must really be close (horizontally,
+	-- since a scaled-up monster's root sits far above a player's)
+	local offset = targetRoot.Position - root.Position
+	if Vector2.new(offset.X, offset.Z).Magnitude > CONFIG.HIT_CONFIRM_DISTANCE then
+		return
+	end
+
+	lastHit[player] = now
+	targetHum:TakeDamage(CONFIG.DAMAGE)
+end
+
+hitbox.Touched:Connect(tryHit)
+
+-- Touched can miss contact that started while both parts were still; poll overlaps as a backup
+local overlapParams = OverlapParams.new()
+overlapParams.FilterType = Enum.RaycastFilterType.Include
+task.spawn(function()
+	while humanoid.Health > 0 do
+		local chars = {}
+		for _, player in Players:GetPlayers() do
+			if player.Character then
+				table.insert(chars, player.Character)
+			end
+		end
+		if #chars > 0 then
+			overlapParams.FilterDescendantsInstances = chars
+			for _, part in workspace:GetPartsInPart(hitbox, overlapParams) do
+				tryHit(part)
+			end
+		end
+		task.wait(CONFIG.HIT_POLL_INTERVAL)
+	end
+end)
+
+------------------------------------------------------------------------
+-- Chase AI
+------------------------------------------------------------------------
 
 -- Only hunt players whose device has fully loaded the game (Player.Presence)
 local function isValidTarget(player: Player): (boolean, Model?, Humanoid?, BasePart?)
-	if player.Presence ~= Enum.PlayerPresence.Connected then
+	if player.Presence ~= Enum.PlayerPresence.Connected or player:GetAttribute(CONFIG.HIDING_ATTRIBUTE) then
 		return false
 	end
 	local char = player.Character
@@ -71,7 +227,7 @@ local function isValidTarget(player: Player): (boolean, Model?, Humanoid?, BaseP
 end
 
 local function findTarget(): (Model?, Humanoid?, BasePart?)
-	local best, bestHum, bestRoot, bestDist = nil, nil, nil, attr("DetectionRange", 120) * scale
+	local best, bestHum, bestRoot, bestDist = nil, nil, nil, CONFIG.DETECTION_RANGE * scale
 	for _, player in Players:GetPlayers() do
 		local ok, char, hum, hrp = isValidTarget(player)
 		if ok and hrp then
@@ -90,18 +246,6 @@ local function hasLineOfSight(targetChar: Model, targetRoot: BasePart): boolean
 	return workspace:Raycast(root.Position, dir, rayParams) == nil
 end
 
-local function tryAttack(targetHum: Humanoid, targetRoot: BasePart)
-	local now = os.clock()
-	if now - lastAttack < attr("AttackCooldown", 1) then
-		return
-	end
-	local extents = monster:GetExtentsSize()
-	if (targetRoot.Position - root.Position).Magnitude <= attr("AttackRange", 1) * extents.Z then
-		lastAttack = now
-		targetHum:TakeDamage(attr("Damage", 25))
-	end
-end
-
 -- Walk one leg of the path; returns early when it is time to repath
 local function followPath(goal: Vector3, deadline: number): boolean
 	local p = path
@@ -115,7 +259,7 @@ local function followPath(goal: Vector3, deadline: number): boolean
 		return false
 	end
 
-	local waypoints = path:GetWaypoints()
+	local waypoints = p:GetWaypoints()
 	local blocked = false
 	local conn = p.Blocked:Connect(function()
 		blocked = true
@@ -123,7 +267,7 @@ local function followPath(goal: Vector3, deadline: number): boolean
 
 	-- waypoint 1 is our current position
 	for i = 2, #waypoints do
-		if blocked or os.clock() > deadline or humanoid.Health <= 0 then
+		if blocked or os.clock() > deadline or humanoid.Health <= 0 or isStunned() then
 			break
 		end
 		local wp = waypoints[i]
@@ -133,12 +277,11 @@ local function followPath(goal: Vector3, deadline: number): boolean
 		humanoid:MoveTo(wp.Position)
 		-- wait until we reach it, the deadline passes, or we're stuck
 		local started = os.clock()
-		while (root.Position - wp.Position) * Vector3.new(1, 0, 1) ~= Vector3.zero
-			and ((root.Position - wp.Position) * Vector3.new(1, 0, 1)).Magnitude > 2 do
-			if blocked or os.clock() > deadline or humanoid.Health <= 0 then
+		while ((root.Position - wp.Position) * Vector3.new(1, 0, 1)).Magnitude > 2 do
+			if blocked or os.clock() > deadline or humanoid.Health <= 0 or isStunned() then
 				break
 			end
-			if os.clock() - started > 1.5 then
+			if os.clock() - started > CONFIG.STUCK_JUMP_TIME then
 				humanoid.Jump = true -- likely snagged on something
 				started = os.clock()
 			end
@@ -150,40 +293,46 @@ local function followPath(goal: Vector3, deadline: number): boolean
 end
 
 local function wander()
-	humanoid.WalkSpeed = attr("WanderSpeed", 8)
+	humanoid.WalkSpeed = CONFIG.WANDER_SPEED
 	local angle = math.random() * math.pi * 2
-	local dist = math.random(10, 30)
+	local dist = math.random(CONFIG.WANDER_MIN_DISTANCE, CONFIG.WANDER_MAX_DISTANCE)
 	local goal = homePosition + Vector3.new(math.cos(angle) * dist, 0, math.sin(angle) * dist)
 	followPath(goal, os.clock() + 6)
 	-- pause, but keep watching for players
 	for _ = 1, 20 do
-		if findTarget() then
+		if findTarget() or isStunned() then
 			return
 		end
 		task.wait(0.1)
 	end
 end
 
-local function chase(targetChar: Model, targetHum: Humanoid, targetRoot: BasePart)
-	humanoid.WalkSpeed = attr("ChaseSpeed", 18)
+local function chase(targetChar: Model, targetRoot: BasePart)
+	humanoid.WalkSpeed = CONFIG.CHASE_SPEED
 	local dist = (targetRoot.Position - root.Position).Magnitude
-	if dist <= LOS_DIRECT_RANGE * scale and hasLineOfSight(targetChar, targetRoot) then
+	if dist <= CONFIG.LOS_DIRECT_RANGE * scale and hasLineOfSight(targetChar, targetRoot) then
 		humanoid:MoveTo(targetRoot.Position)
 		task.wait(0.1)
 	else
-		if not followPath(targetRoot.Position, os.clock() + REPATH_INTERVAL) then
+		if not followPath(targetRoot.Position, os.clock() + CONFIG.REPATH_INTERVAL) then
 			-- no path (target on unreachable ledge, etc.): step straight at them
 			humanoid:MoveTo(targetRoot.Position)
 			task.wait(0.25)
 		end
 	end
-	tryAttack(targetHum, targetRoot)
 end
 
 while humanoid.Health > 0 do
-	local targetChar, targetHum, targetRoot = findTarget()
-	if targetChar and targetHum and targetRoot then
-		chase(targetChar, targetHum, targetRoot)
+	if isStunned() then
+		-- Kneeling (MonsterAnimate plays it): stand still until the stun wears off
+		humanoid:MoveTo(root.Position)
+		humanoid.WalkSpeed = 0
+		task.wait(0.1)
+		continue
+	end
+	local targetChar, _, targetRoot = findTarget()
+	if targetChar and targetRoot then
+		chase(targetChar, targetRoot)
 	else
 		wander()
 	end
