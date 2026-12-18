@@ -1,0 +1,131 @@
+{
+  "name": "Game",
+  "className": "DataModel",
+  "children": [
+    {
+      "name": "Lighting",
+      "className": "Lighting",
+      "guid": "50303",
+      "children": [
+        {
+          "name": "Atmosphere",
+          "className": "Atmosphere",
+          "guid": "50286"
+        },
+        {
+          "name": "Bloom",
+          "className": "BloomEffect",
+          "guid": "50294"
+        },
+        {
+          "name": "DepthOfField",
+          "className": "DepthOfFieldEffect",
+          "guid": "50301"
+        },
+        {
+          "name": "Sky",
+          "className": "Sky",
+          "guid": "50307"
+        },
+        {
+          "name": "SunRays",
+          "className": "SunRaysEffect",
+          "guid": "50312"
+        }
+      ]
+    },
+    {
+      "name": "ReplicatedFirst",
+      "className": "ReplicatedFirst",
+      "guid": "50115"
+    },
+    {
+      "name": "ReplicatedStorage",
+      "className": "ReplicatedStorage",
+      "guid": "50213"
+    },
+    {
+      "name": "ServerScriptService",
+      "className": "ServerScriptService",
+      "guid": "50215"
+    },
+    {
+      "name": "ServerStorage",
+      "className": "ServerStorage",
+      "guid": "50216"
+    },
+    {
+      "name": "SoundService",
+      "className": "SoundService",
+      "guid": "50090"
+    },
+    {
+      "name": "StarterGui",
+      "className": "StarterGui",
+      "guid": "50130"
+    },
+    {
+      "name": "StarterPack",
+      "className": "StarterPack",
+      "guid": "50129"
+    },
+    {
+      "name": "StarterPlayer",
+      "className": "StarterPlayer",
+      "guid": "50128",
+      "children": [
+        {
+          "name": "StarterCharacterScripts",
+          "className": "StarterCharacterScripts",
+          "guid": "50309"
+        },
+        {
+          "name": "StarterPlayerScripts",
+          "className": "StarterPlayerScripts",
+          "guid": "50310"
+        }
+      ]
+    },
+    {
+      "name": "Workspace",
+      "className": "Workspace",
+      "guid": "49211",
+      "children": [
+        {
+          "name": "Baseplate",
+          "className": "Part",
+          "guid": "50305",
+          "children": [
+            {
+              "name": "Texture",
+              "className": "Texture",
+              "guid": "50316"
+            }
+          ]
+        },
+        {
+          "name": "Camera",
+          "className": "Camera",
+          "guid": "50296"
+        },
+        {
+          "name": "SpawnLocation",
+          "className": "SpawnLocation",
+          "guid": "50308",
+          "children": [
+            {
+              "name": "Decal",
+              "className": "Decal",
+              "guid": "50300"
+            }
+          ]
+        },
+        {
+          "name": "Terrain",
+          "className": "Terrain",
+          "guid": "50314"
+        }
+      ]
+    }
+  ]
+}
