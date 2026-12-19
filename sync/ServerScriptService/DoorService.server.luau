@@ -4,9 +4,12 @@
 -- hinge along the local +X edge. Duplicated doors work automatically.
 -- DoorClient draws the swing; the server only decides it and sets the final position.
 -- Also tells the monster when it is going through a doorway ("Ducking" attribute).
+-- Parts tagged "MonsterPassage" (the painting) are openings the monster walks and ducks straight
+-- through. Optional number attribute PassageDepth: extra studs to stay ducked on each side.
 
 local CONFIG = {
 	DOOR_TAG = "Door",
+	PASSAGE_TAG = "MonsterPassage",
 	OPEN_ANGLE = 95, -- degrees
 	SWING_TIME = 0.3, -- seconds
 	PROMPT_DISTANCE = 16, -- studs away the button can be tapped from
@@ -29,6 +32,7 @@ local CONFIG = {
 	-- Doors never physically touch the monster; it is stopped by MONSTER_OPENS_DOORS = false only
 	DOOR_GROUP = "Door",
 	MONSTER_GROUP = "Monster",
+	PASSAGE_GROUP = "MonsterPassage", -- solid to players as before, never to the monster
 }
 
 local CollectionService = game:GetService("CollectionService")
@@ -47,6 +51,8 @@ local doors: { [BasePart]: Door } = {}
 
 PhysicsService:RegisterCollisionGroup(CONFIG.DOOR_GROUP)
 PhysicsService:RegisterCollisionGroup(CONFIG.MONSTER_GROUP)
+PhysicsService:RegisterCollisionGroup(CONFIG.PASSAGE_GROUP)
+PhysicsService:CollisionGroupSetCollidable(CONFIG.PASSAGE_GROUP, CONFIG.MONSTER_GROUP, false)
 PhysicsService:CollisionGroupSetCollidable(CONFIG.DOOR_GROUP, CONFIG.MONSTER_GROUP, not CONFIG.MONSTER_OPENS_DOORS)
 
 local function doorCFrame(door: Door, angle: number): CFrame
@@ -159,6 +165,41 @@ for _, inst in CollectionService:GetTagged(CONFIG.DOOR_TAG) do
 end
 CollectionService:GetInstanceAddedSignal(CONFIG.DOOR_TAG):Connect(registerDoor)
 
+-- Passages: the tagged part faces along its local Z; its model's other parts (the frame) let the
+-- monster through too
+local passages: { [BasePart]: { closed: CFrame, halfWidth: number, depth: number } } = {}
+
+local function registerPassage(inst: Instance)
+	if not inst:IsA("BasePart") or passages[inst] or not inst:IsDescendantOf(workspace) then
+		return
+	end
+	local part = inst :: BasePart
+	local model = part:FindFirstAncestorOfClass("Model")
+	local parts: { Instance } = if model and model ~= workspace then model:GetDescendants() else { part }
+	for _, d in parts do
+		if d:IsA("BasePart") then
+			d.CollisionGroup = CONFIG.PASSAGE_GROUP
+			local modifier = Instance.new("PathfindingModifier")
+			modifier.Label = "MonsterPassage"
+			modifier.PassThrough = true
+			modifier.Parent = d
+		end
+	end
+	passages[part] = {
+		closed = part.CFrame,
+		halfWidth = part.Size.X / 2,
+		depth = (part:GetAttribute("PassageDepth") :: number?) or 0,
+	}
+	part.Destroying:Connect(function()
+		passages[part] = nil
+	end)
+end
+
+for _, inst in CollectionService:GetTagged(CONFIG.PASSAGE_TAG) do
+	registerPassage(inst)
+end
+CollectionService:GetInstanceAddedSignal(CONFIG.PASSAGE_TAG):Connect(registerPassage)
+
 ------------------------------------------------------------------------
 -- Monster: throw doors open, duck through doorways
 ------------------------------------------------------------------------
@@ -174,32 +215,39 @@ end
 monster:SetAttribute(CONFIG.DUCK_ATTRIBUTE, false)
 local lastDuckReason = -math.huge
 
+-- Is the monster heading through this opening, and is it close enough that it must be ducked?
+local function checkOpening(closed: CFrame, halfWidth: number, depth: number): (boolean, boolean, number)
+	local pos = closed:PointToObjectSpace(monsterRoot.Position)
+	local distance = math.abs(pos.Z)
+	local sideReach = halfWidth + CONFIG.SIDE_APPROACH - CONFIG.DOORWAY_HALF_WIDTH
+	if distance > CONFIG.DUCK_APPROACH + depth or math.abs(pos.X) > sideReach or math.abs(pos.Y) > 12 then
+		return false, false, distance
+	end
+	-- Strolling past along the wall doesn't count. Either its next walk target is in or beyond the
+	-- opening, or its current course crosses it.
+	local function crosses(step: Vector3): boolean
+		if step.Z * pos.Z >= 0 then
+			return false
+		end
+		return math.abs(pos.X + step.X * distance / math.abs(step.Z)) < halfWidth
+	end
+	local target = closed:PointToObjectSpace(monsterHumanoid.WalkToPoint)
+	local velocity = closed:VectorToObjectSpace(monsterRoot.AssemblyLinearVelocity)
+	local approaching = (target.Z * pos.Z < 0 and crosses(target - pos))
+		or (math.abs(target.X) < halfWidth and math.abs(target.Z) < CONFIG.DUCK_LEAVE)
+		or (math.abs(velocity.Z) > 2 and crosses(velocity))
+	local inside = distance < CONFIG.DUCK_LEAVE + depth and math.abs(pos.X) < halfWidth
+	return approaching, inside or approaching, distance
+end
+
 RunService.Heartbeat:Connect(function()
 	if monsterHumanoid.Health <= 0 then
 		return
 	end
 	local stunned = monster:GetAttribute(CONFIG.STUN_ATTRIBUTE) == true
 	for _, door in doors do
-		local pos = door.closed:PointToObjectSpace(monsterRoot.Position)
-		local distance = math.abs(pos.Z)
-		if distance > CONFIG.DUCK_APPROACH or math.abs(pos.X) > CONFIG.SIDE_APPROACH or math.abs(pos.Y) > 12 then
-			continue
-		end
-		-- Heading through this doorway? Strolling past it along the wall doesn't count.
-		-- Either its next walk target is in or beyond the doorway, or its current course crosses it.
-		local function crosses(step: Vector3): boolean
-			if step.Z * pos.Z >= 0 then
-				return false
-			end
-			return math.abs(pos.X + step.X * distance / math.abs(step.Z)) < CONFIG.DOORWAY_HALF_WIDTH
-		end
-		local target = door.closed:PointToObjectSpace(monsterHumanoid.WalkToPoint)
-		local velocity = door.closed:VectorToObjectSpace(monsterRoot.AssemblyLinearVelocity)
-		local approaching = (target.Z * pos.Z < 0 and crosses(target - pos))
-			or (math.abs(target.X) < CONFIG.DOORWAY_HALF_WIDTH and math.abs(target.Z) < CONFIG.DUCK_LEAVE)
-			or (math.abs(velocity.Z) > 2 and crosses(velocity))
-		local inDoorway = distance < CONFIG.DUCK_LEAVE and math.abs(pos.X) < CONFIG.DOORWAY_HALF_WIDTH
-		if inDoorway or approaching then
+		local approaching, mustDuck, distance = checkOpening(door.closed, CONFIG.DOORWAY_HALF_WIDTH, 0)
+		if mustDuck then
 			lastDuckReason = os.clock()
 		end
 		if
@@ -210,6 +258,12 @@ RunService.Heartbeat:Connect(function()
 			and distance < CONFIG.MONSTER_OPEN_DISTANCE
 		then
 			openAwayFrom(door, monsterRoot.Position)
+		end
+	end
+	for _, passage in passages do
+		local _, mustDuck = checkOpening(passage.closed, passage.halfWidth, passage.depth)
+		if mustDuck then
+			lastDuckReason = os.clock()
 		end
 	end
 	local ducking = os.clock() - lastDuckReason < CONFIG.DUCK_LINGER

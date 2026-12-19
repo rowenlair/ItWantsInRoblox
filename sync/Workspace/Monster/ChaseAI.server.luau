@@ -31,7 +31,7 @@ local CONFIG = {
 
 	-- Pathfinding size. It ducks under door frames, so it fits gaps lower than it stands.
 	PATH_AGENT_RADIUS = 2,
-	PATH_AGENT_HEIGHT = 9,
+	PATH_AGENT_HEIGHT = 8, -- the opening behind the painting is the lowest (9 is too tall for it)
 
 	-- Never stay knocked over (doors, furniture, physics). The HumanoidRootPart's KeepUpright
 	-- AlignOrientation does most of this; the watchdog below is the backup.
@@ -70,8 +70,14 @@ for _, p in monster:GetDescendants() do
 	end
 end
 
--- The monster can't trip, ragdoll or fall over
-for _, state in { Enum.HumanoidStateType.FallingDown, Enum.HumanoidStateType.Ragdoll, Enum.HumanoidStateType.Physics } do
+-- The monster can't trip, ragdoll or fall over, and can't sit: brushing a closet's hidden Seat
+-- used to sit it down inside the closet, where it stayed stuck
+for _, state in {
+	Enum.HumanoidStateType.FallingDown,
+	Enum.HumanoidStateType.Ragdoll,
+	Enum.HumanoidStateType.Physics,
+	Enum.HumanoidStateType.Seated,
+} do
 	humanoid:SetStateEnabled(state, false)
 end
 

@@ -13,9 +13,9 @@ local POSE = {
 	NECK = 45, -- looks back up so it still stares ahead
 	SHOULDER = 35, -- arms hang forward
 	-- Bent legs, matched to the hip drop in MonsterAnimate so the feet stay on the floor
-	HIP = 56,
-	KNEE = -103,
-	ANKLE = 47,
+	HIP = 62,
+	KNEE = -114,
+	ANKLE = 52,
 }
 
 local MonsterDuck = {}

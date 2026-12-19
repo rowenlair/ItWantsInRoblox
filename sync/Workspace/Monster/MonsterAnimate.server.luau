@@ -80,7 +80,7 @@ end
 ------------------------------------------------------------------------
 local DUCK = {
 	ATTRIBUTE = "Ducking",
-	HIP_DROP = 3, -- the body must get this much lower to fit under a door frame
+	HIP_DROP = 3.5, -- low enough for the lowest opening (behind the painting, 9.7 studs)
 	TIME = 0.25,
 }
 
