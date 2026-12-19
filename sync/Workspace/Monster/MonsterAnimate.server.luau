@@ -75,6 +75,32 @@ local function tweenHip(target: number, duration: number)
 	;(hipTween :: Tween):Play()
 end
 
+------------------------------------------------------------------------
+-- Duck through doorways (DoorService sets the attribute, MonsterDuck bends the joints)
+------------------------------------------------------------------------
+local DUCK = {
+	ATTRIBUTE = "Ducking",
+	HIP_DROP = 3, -- the body must get this much lower to fit under a door frame
+	TIME = 0.25,
+}
+
+-- Kneeling and ducking both lower the hips; use whichever is lower
+local function updateHip(duration: number)
+	local drop = 0
+	if monster:GetAttribute(KNEEL.STUN_ATTRIBUTE) then
+		drop = KNEEL.HIP_DROP
+	end
+	if monster:GetAttribute(DUCK.ATTRIBUTE) then
+		drop = math.max(drop, DUCK.HIP_DROP)
+	end
+	tweenHip(standingHipHeight - drop, duration)
+end
+
+monster:GetAttributeChangedSignal(DUCK.ATTRIBUTE):Connect(function()
+	updateHip(DUCK.TIME)
+end)
+require(game:GetService("ReplicatedStorage"):WaitForChild("MonsterDuck")).start(monster)
+
 local kneelAnim = Instance.new("Animation")
 kneelAnim.AnimationId = KNEEL.ANIMATION_ID
 local kneelTrack = animator:LoadAnimation(kneelAnim)
@@ -88,7 +114,7 @@ monster:GetAttributeChangedSignal(KNEEL.STUN_ATTRIBUTE):Connect(function()
 	if monster:GetAttribute(KNEEL.STUN_ATTRIBUTE) then
 		kneelTrack:Play(KNEEL.FADE_IN)
 		kneelTrack:AdjustSpeed(1)
-		tweenHip(standingHipHeight - KNEEL.HIP_DROP, KNEEL.KNEEL_DOWN_TIME)
+		updateHip(KNEEL.KNEEL_DOWN_TIME)
 		-- Hold the kneeling pose for however long the stun lasts
 		task.spawn(function()
 			while kneelTrack.Length == 0 and kneelToken == token do
@@ -101,6 +127,6 @@ monster:GetAttributeChangedSignal(KNEEL.STUN_ATTRIBUTE):Connect(function()
 		end)
 	else
 		kneelTrack:Stop(KNEEL.STAND_UP_FADE)
-		tweenHip(standingHipHeight, KNEEL.STAND_UP_FADE)
+		updateHip(KNEEL.STAND_UP_FADE)
 	end
 end)

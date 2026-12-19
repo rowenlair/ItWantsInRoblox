@@ -25,6 +25,13 @@ local CONFIG = {
 	HIDING_ATTRIBUTE = "Hiding",
 	-- Set on the monster by FlashlightService's Ultra Bright Mode: kneel, no moving, no hits
 	STUN_ATTRIBUTE = "Stunned",
+	-- Set on the monster by DoorService while it goes through a doorway
+	DUCK_ATTRIBUTE = "Ducking",
+	DUCK_SPEED_MULTIPLIER = 0.65, -- how much ducking slows it down (1 = not at all)
+
+	-- Pathfinding size. It ducks under door frames, so it fits gaps lower than it stands.
+	PATH_AGENT_RADIUS = 2,
+	PATH_AGENT_HEIGHT = 9,
 
 	-- Never stay knocked over (doors, furniture, physics). The HumanoidRootPart's KeepUpright
 	-- AlignOrientation does most of this; the watchdog below is the backup.
@@ -44,6 +51,17 @@ local hitbox = monster:WaitForChild(CONFIG.HITBOX_NAME) :: BasePart
 local function isStunned(): boolean
 	return monster:GetAttribute(CONFIG.STUN_ATTRIBUTE) == true
 end
+
+-- Walk speed, slowed while ducking through a doorway
+local baseSpeed = CONFIG.WANDER_SPEED
+local function setSpeed(speed: number)
+	baseSpeed = speed
+	local ducking = monster:GetAttribute(CONFIG.DUCK_ATTRIBUTE) == true
+	humanoid.WalkSpeed = speed * (if ducking then CONFIG.DUCK_SPEED_MULTIPLIER else 1)
+end
+monster:GetAttributeChangedSignal(CONFIG.DUCK_ATTRIBUTE):Connect(function()
+	setSpeed(baseSpeed)
+end)
 
 -- Server owns the NPC's physics so movement is smooth and not client-controlled
 for _, p in monster:GetDescendants() do
@@ -100,10 +118,9 @@ local scale = humanoidDesc.HeightScale
 local path: Path? = nil
 
 local function rebuildPath()
-	local extents = monster:GetExtentsSize()
 	path = PathfindingService:CreatePath({
-		AgentRadius = math.max(extents.X, extents.Z) / 2 + 0.5,
-		AgentHeight = extents.Y + 0.5,
+		AgentRadius = CONFIG.PATH_AGENT_RADIUS,
+		AgentHeight = CONFIG.PATH_AGENT_HEIGHT,
 		AgentCanJump = true,
 		AgentCanClimb = false,
 		WaypointSpacing = 4,
@@ -293,7 +310,7 @@ local function followPath(goal: Vector3, deadline: number): boolean
 end
 
 local function wander()
-	humanoid.WalkSpeed = CONFIG.WANDER_SPEED
+	setSpeed(CONFIG.WANDER_SPEED)
 	local angle = math.random() * math.pi * 2
 	local dist = math.random(CONFIG.WANDER_MIN_DISTANCE, CONFIG.WANDER_MAX_DISTANCE)
 	local goal = homePosition + Vector3.new(math.cos(angle) * dist, 0, math.sin(angle) * dist)
@@ -308,7 +325,7 @@ local function wander()
 end
 
 local function chase(targetChar: Model, targetRoot: BasePart)
-	humanoid.WalkSpeed = CONFIG.CHASE_SPEED
+	setSpeed(CONFIG.CHASE_SPEED)
 	local dist = (targetRoot.Position - root.Position).Magnitude
 	if dist <= CONFIG.LOS_DIRECT_RANGE * scale and hasLineOfSight(targetChar, targetRoot) then
 		humanoid:MoveTo(targetRoot.Position)
@@ -326,7 +343,7 @@ while humanoid.Health > 0 do
 	if isStunned() then
 		-- Kneeling (MonsterAnimate plays it): stand still until the stun wears off
 		humanoid:MoveTo(root.Position)
-		humanoid.WalkSpeed = 0
+		setSpeed(0)
 		task.wait(0.1)
 		continue
 	end
