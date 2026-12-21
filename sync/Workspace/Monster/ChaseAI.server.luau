@@ -29,6 +29,11 @@ local CONFIG = {
 	DUCK_ATTRIBUTE = "Ducking",
 	DUCK_SPEED_MULTIPLIER = 0.65, -- how much ducking slows it down (1 = not at all)
 
+	-- Set on each player while the monster has a clear view of them (SeenVignette shows it)
+	SEEN_ATTRIBUTE = "SeenByMonster",
+	SEEN_CHECK_INTERVAL = 0.15,
+	SEEN_LINGER = 0.5, -- seconds it stays set after losing sight, so it doesn't flicker
+
 	-- Pathfinding size. It ducks under door frames, so it fits gaps lower than it stands.
 	PATH_AGENT_RADIUS = 2,
 	PATH_AGENT_HEIGHT = 8, -- the opening behind the painting is the lowest (9 is too tall for it)
@@ -268,6 +273,61 @@ local function hasLineOfSight(targetChar: Model, targetRoot: BasePart): boolean
 	local dir = targetRoot.Position - root.Position
 	return workspace:Raycast(root.Position, dir, rayParams) == nil
 end
+
+-- Tell each player whether the monster can see them: in range, not hiding, and nothing solid
+-- between its head and their head or body
+task.spawn(function()
+	local eye = monster:WaitForChild("Head") :: BasePart
+	local sightParams = RaycastParams.new()
+	sightParams.FilterType = Enum.RaycastFilterType.Exclude
+	local lastSeen: { [Player]: number } = {}
+
+	local function canSee(player: Player): boolean
+		local ok, char, _, hrp = isValidTarget(player)
+		if not ok or not char or not hrp or isStunned() then
+			return false
+		end
+		if (hrp.Position - eye.Position).Magnitude > CONFIG.DETECTION_RANGE * scale then
+			return false
+		end
+		for _, part in { char:FindFirstChild("Head"), hrp } do
+			if part:IsA("BasePart") and not workspace:Raycast(eye.Position, part.Position - eye.Position, sightParams) then
+				return true
+			end
+		end
+		return false
+	end
+
+	while humanoid.Health > 0 do
+		local ignore: { Instance } = { monster }
+		for _, player in Players:GetPlayers() do
+			if player.Character then
+				table.insert(ignore, player.Character)
+			end
+		end
+		sightParams.FilterDescendantsInstances = ignore
+		local now = os.clock()
+		for _, player in Players:GetPlayers() do
+			if canSee(player) then
+				lastSeen[player] = now
+			end
+			local hidden = isStunned() or not isValidTarget(player)
+			local seen = not hidden and now - (lastSeen[player] or -math.huge) < CONFIG.SEEN_LINGER
+			if player:GetAttribute(CONFIG.SEEN_ATTRIBUTE) ~= seen then
+				player:SetAttribute(CONFIG.SEEN_ATTRIBUTE, seen)
+			end
+		end
+		for player in lastSeen do
+			if not player.Parent then
+				lastSeen[player] = nil
+			end
+		end
+		task.wait(CONFIG.SEEN_CHECK_INTERVAL)
+	end
+	for _, player in Players:GetPlayers() do
+		player:SetAttribute(CONFIG.SEEN_ATTRIBUTE, false)
+	end
+end)
 
 -- Walk one leg of the path; returns early when it is time to repath
 local function followPath(goal: Vector3, deadline: number): boolean
